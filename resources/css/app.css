@@ -1,0 +1,346 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+
+/* Default tokens (dark mode) */
+:root {
+    --bp-bg: #0f1419;
+    --bp-bg-elevated: #151c28;
+    --bp-surface: #1a2332;
+    --bp-card: #1e2736;
+    --bp-border: rgba(255, 255, 255, 0.08);
+    --bp-orange: #f97316;
+    --bp-orange-hover: #ea580c;
+    --bp-blue: #3b82f6;
+    --bp-blue-hover: #2563eb;
+    --bp-muted: #94a3b8;
+    --bp-text: #e2e8f0;
+}
+
+/* Light mode tokens */
+body.theme-bengkel[data-theme='light'] {
+    --bp-bg: #f1f3f7;
+    --bp-bg-elevated: #ffffff;
+    --bp-surface: #eef2f8;
+    --bp-card: #ffffff;
+    --bp-border: rgba(15, 23, 42, 0.12);
+    --bp-orange: #f97316;
+    --bp-orange-hover: #ea580c;
+    --bp-blue: #2563eb;
+    --bp-blue-hover: #1d4ed8;
+    --bp-muted: #475569;
+    --bp-text: #0f172a;
+}
+
+body.theme-bengkel {
+    font-feature-settings: 'kern' 1;
+    background: var(--bp-bg);
+    color: var(--bp-text);
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.theme-bengkel .navbar-bengkel {
+    background: linear-gradient(90deg, rgba(13, 19, 30, 0.96), rgba(21, 34, 54, 0.94)) !important;
+    border-bottom: 1px solid var(--bp-border);
+    backdrop-filter: blur(8px);
+}
+
+body.theme-bengkel[data-theme='light'] .navbar-bengkel {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid var(--bp-border);
+}
+
+.theme-bengkel .navbar-bengkel.navbar-light .nav-link {
+    color: var(--bp-text);
+}
+
+.theme-bengkel .navbar-bengkel.navbar-light .nav-link:hover,
+.theme-bengkel .navbar-bengkel.navbar-light .nav-link:focus {
+    color: var(--bp-blue);
+}
+
+.theme-bengkel .navbar-bengkel.navbar-light .nav-link.active {
+    color: var(--bp-blue);
+}
+
+.theme-bengkel .navbar-bengkel.navbar-light .navbar-brand {
+    color: var(--bp-text) !important;
+}
+
+.theme-bengkel .navbar-bengkel .nav-link {
+    color: var(--bp-muted);
+    font-weight: 500;
+}
+
+.theme-bengkel .navbar-bengkel .nav-link:hover,
+.theme-bengkel .navbar-bengkel .nav-link:focus {
+    color: #fff;
+}
+
+body.theme-bengkel[data-theme='light'] .navbar-bengkel .nav-link:hover,
+body.theme-bengkel[data-theme='light'] .navbar-bengkel .nav-link:focus,
+body.theme-bengkel[data-theme='light'] .navbar-bengkel .nav-link.active {
+    color: var(--bp-text);
+}
+
+.theme-bengkel .navbar-bengkel .nav-link.active {
+    color: #fff;
+}
+
+/* Keep readable utility text classes in light mode */
+body.theme-bengkel[data-theme='light'] .text-white,
+body.theme-bengkel[data-theme='light'] .navbar-brand.text-white {
+    color: var(--bp-text) !important;
+}
+
+body.theme-bengkel[data-theme='light'] .text-white-50 {
+    color: var(--bp-muted) !important;
+}
+
+.theme-bengkel .brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, var(--bp-orange), #ea580c);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.theme-bengkel .card-bengkel {
+    background: var(--bp-card);
+    border: 1px solid var(--bp-border);
+    color: var(--bp-text);
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.theme-bengkel .card-bengkel-hero {
+    background: linear-gradient(145deg, var(--bp-surface) 0%, #121a28 100%);
+    border: 1px solid var(--bp-border);
+    border-radius: 1.25rem;
+}
+
+body.theme-bengkel[data-theme='light'] .card-bengkel-hero {
+    background: linear-gradient(145deg, #f8fbff 0%, #f7efe9 100%);
+}
+
+body.theme-bengkel[data-theme='dark'] .card-bengkel-hero {
+    background: radial-gradient(120% 140% at 0% 100%, #052238 0%, #1b2433 52%, #101827 100%);
+}
+
+.theme-bengkel .text-muted-bp {
+    color: var(--bp-muted) !important;
+}
+
+.theme-bengkel .btn-bp-orange {
+    background: var(--bp-orange);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.25rem;
+}
+
+.theme-bengkel .btn-bp-orange:hover {
+    background: var(--bp-orange-hover);
+    color: #fff;
+}
+
+.theme-bengkel .btn-bp-outline-blue {
+    border: 2px solid var(--bp-blue);
+    color: var(--bp-blue);
+    background: transparent;
+    font-weight: 600;
+    border-radius: 0.75rem;
+}
+
+.theme-bengkel .btn-bp-outline-blue:hover {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    border-color: var(--bp-blue);
+}
+
+body.theme-bengkel[data-theme='light'] .btn-bp-outline-blue:hover {
+    color: var(--bp-blue-hover);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.theme-bengkel .badge-bp-blue {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    font-weight: 600;
+    border-radius: 2rem;
+    padding: 0.35rem 0.85rem;
+}
+
+body.theme-bengkel[data-theme='light'] .badge-bp-blue {
+    background: rgba(37, 99, 235, 0.13);
+    color: #1d4ed8;
+}
+
+.theme-bengkel .footer-bengkel {
+    border-top: 1px solid var(--bp-border);
+    background: var(--bp-bg-elevated);
+    color: var(--bp-muted);
+    font-size: 0.875rem;
+}
+
+.theme-bengkel .form-control,
+.theme-bengkel .form-select {
+    background: var(--bp-surface);
+    border-color: var(--bp-border);
+    color: var(--bp-text);
+}
+
+.theme-bengkel .form-control:focus,
+.theme-bengkel .form-select:focus {
+    background: var(--bp-surface);
+    border-color: var(--bp-blue);
+    color: var(--bp-text);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+.theme-bengkel .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bp-text);
+    border-color: var(--bp-border);
+}
+
+.theme-bengkel .table thead th {
+    color: var(--bp-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.theme-bengkel .table thead.table-light th {
+    --bs-table-bg: var(--bp-surface);
+    --bs-table-color: var(--bp-muted);
+    background-color: var(--bp-surface) !important;
+    color: var(--bp-muted) !important;
+    border-color: var(--bp-border);
+}
+
+/* Hover baris tabel gelap: teks tetap terang (hindari teks hitam dari tema Bootstrap) */
+.theme-bengkel .table-hover > tbody > tr:hover > * {
+    --bs-table-color-state: var(--bp-text);
+    color: var(--bp-text) !important;
+}
+
+/* Global text/link hover adapts with current theme */
+.theme-bengkel a:not(.btn):not(.nav-link) {
+    color: var(--bp-blue);
+}
+
+.theme-bengkel a:not(.btn):not(.nav-link):hover,
+.theme-bengkel a:not(.btn):not(.nav-link):focus {
+    color: var(--bp-blue-hover);
+}
+
+.theme-bengkel .hover-lift .h6,
+.theme-bengkel .hover-lift p {
+    transition: color .2s ease;
+}
+
+.theme-bengkel .hover-lift:hover .h6 {
+    color: var(--bp-blue) !important;
+}
+
+.theme-bengkel .hover-lift:hover p {
+    color: var(--bp-muted) !important;
+}
+
+.theme-bengkel .table-bengkel-cart .cart-price,
+.theme-bengkel .table-bengkel-cart .cart-subtotal {
+    color: var(--bp-text) !important;
+}
+
+.theme-bengkel label.form-label {
+    color: var(--bp-text);
+}
+
+.theme-bengkel .card.border-0.shadow-sm {
+    background: var(--bp-card);
+    border: 1px solid var(--bp-border) !important;
+    box-shadow: none !important;
+    border-radius: 1rem;
+}
+
+.theme-bengkel .pagination .page-link {
+    background: var(--bp-surface);
+    border-color: var(--bp-border);
+    color: var(--bp-text);
+}
+
+.theme-bengkel .pagination .page-item.active .page-link {
+    background: var(--bp-blue);
+    border-color: var(--bp-blue);
+}
+
+.theme-bengkel .alert-warning-soft {
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: #fde68a;
+}
+
+.theme-bengkel .card.card-bengkel a:not(.btn) {
+    color: var(--bp-blue);
+}
+
+.theme-bengkel .card.card-bengkel a:not(.btn):hover {
+    color: #93c5fd;
+}
+
+.theme-bengkel .btn-primary {
+    background: var(--bp-orange);
+    border-color: var(--bp-orange);
+    font-weight: 600;
+    border-radius: 0.75rem;
+}
+
+.theme-bengkel .btn-primary:hover {
+    background: var(--bp-orange-hover);
+    border-color: var(--bp-orange-hover);
+}
+
+.theme-bengkel .btn-theme-toggle {
+    border: 1px solid var(--bp-border);
+    color: var(--bp-text);
+    background: transparent;
+    border-radius: 999px;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-bengkel .btn-theme-toggle:hover {
+    background: var(--bp-surface);
+    color: var(--bp-text);
+}
+
+.theme-bengkel .hero-side-pane {
+    background: rgba(2, 6, 23, 0.25);
+}
+
+.theme-bengkel .hero-info-card {
+    border: 1px solid var(--bp-border);
+    background: rgba(30, 41, 59, 0.45) !important;
+    color: var(--bp-text);
+}
+
+body.theme-bengkel[data-theme='dark'] .hero-info-card {
+    background: rgba(56, 45, 46, 0.78) !important;
+}
+
+body.theme-bengkel[data-theme='light'] .hero-side-pane {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+body.theme-bengkel[data-theme='light'] .hero-info-card {
+    background: rgba(255, 243, 235, 0.88) !important;
+}
